@@ -1,0 +1,30 @@
+{
+  "about": "Project docs. Each folder has its own directory.json listing its docs.",
+  "folders": [
+    {
+      "folder": "biz",
+      "owner": "Lead",
+      "about": "Business rules of the project. Everyone reads them; only the Lead writes them."
+    },
+    {
+      "folder": "product",
+      "owner": "Lead",
+      "about": "The project at a high level: market, users, scope, product decisions."
+    },
+    {
+      "folder": "style",
+      "owner": "Designer",
+      "about": "Design rules and patterns: palette, fonts, grid, animations, UI/UX rules, component libraries."
+    },
+    {
+      "folder": "spec",
+      "owner": "Engineer",
+      "about": "High-level engineering: feature descriptions, stack, architecture, API docs."
+    },
+    {
+      "folder": "flow",
+      "owner": "Engineer",
+      "about": "How data flows through systems and features at runtime and compile time, as Mermaid sequence or flow diagrams. Each node names its file (with path) and function or class."
+    }
+  ]
+}

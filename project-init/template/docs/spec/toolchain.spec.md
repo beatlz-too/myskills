@@ -1,8 +1,8 @@
-# Toolchain — Reference
+# Toolchain
 
-> **Design reference.** What __PROJECT__ is built and checked with: who installs, who runs, where
-> configuration comes from, and the gates every change passes. There is no `.flow.md`: each command
-> is one tool invoked once, with nothing to sequence.
+> What __PROJECT__ is built and checked with: who installs, who runs, where
+> configuration comes from, and the gates every change passes. No flow doc: each command is one tool
+> invoked once, with nothing to sequence.
 
 ---
 

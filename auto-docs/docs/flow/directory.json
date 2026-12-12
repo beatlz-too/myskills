@@ -1,0 +1,6 @@
+{
+  "type": "flow",
+  "owner": "Engineer",
+  "about": "How data flows through systems and features at runtime and compile time, as Mermaid sequence or flow diagrams. Each node names its file (with path) and function or class.",
+  "docs": []
+}

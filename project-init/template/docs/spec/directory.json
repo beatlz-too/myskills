@@ -1,0 +1,17 @@
+{
+  "type": "spec",
+  "owner": "Engineer",
+  "about": "High-level engineering: feature descriptions, stack, architecture, API docs.",
+  "docs": [
+    {
+      "file": "code-architecture.spec.md",
+      "title": "Code architecture",
+      "description": "Layers, dependency direction, why endpoints call handlers and handlers never touch storage, hard rules."
+    },
+    {
+      "file": "toolchain.spec.md",
+      "title": "Toolchain",
+      "description": "Package manager, runtime, commands and what fails each, 150-line gate, tests, environment."
+    }
+  ]
+}

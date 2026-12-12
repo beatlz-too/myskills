@@ -26,39 +26,17 @@ into logs, chat, or a commit message.** Every variable is listed, without a valu
 
 ## Find the docs before you do anything (HARD RULE)
 
-**Every prompt starts at `docs/refs/docs-directory.doc.json`**: every doc as
-`{ pipeline, type, path, description }`. Match the prompt to a `pipeline`, then open only those
-entries. **Never open a file in `docs/refs/` to find out what is in it.** If no pipeline matches,
-say so and ask whether the topic should be documented. A change that makes an entry untrue, or adds
-a doc, updates the directory in the same commit.
-
-**Invoke the `docs` skill before writing or changing any doc.** It holds the full standard; in
-short:
-
-| Suffix | Purpose |
-|--------|---------|
-| `.ref.md` | What a system **is** — data shape, file ownership, invariants, contracts |
-| `.flow.md` | How data **moves** — execution order, timing, process and network boundaries |
-| `.doc.md` | How-to for a repeatable task, or the rationale behind a standard |
-
-- **Feature level only.** A doc exists when understanding means tracing several files; one file's
-  worth is a doc comment in that file.
-- **The split is strict.** A `.ref.md` never explains order or timing; a `.flow.md` never restates
-  shapes or ownership. Each opens with a callout naming its counterpart.
-- **Diagrams** live in `.flow.md`, one mermaid diagram per phase, phases separated by `---`:
-  `sequenceDiagram` with `autonumber` across a process or network boundary, `flowchart TD` inside
-  one process. `<br>` never `\n`, entry and exit as rounded nodes, every node names its file, and
-  prose says why the order matters rather than restating the diagram.
-- **A `.ref.md` ends with numbered Key rules / Invariants**, each with its reason.
-- **Hygiene.** A changed contract updates the ref; a changed path updates the flow; a new
-  multi-file feature gets docs registered in the directory. A bug fix that changes neither needs
-  nothing.
+**Every prompt starts at `docs/directory.json`**, then the matching `docs/<type>/directory.json`;
+open only the docs those indexes point to. **Never open a doc to find out what is in it.** The full
+standard — types, owners, file names, flow diagrams — is the **Project docs** block at the end of
+this file (the global `auto-docs` skill). Code docs (stack, architecture, APIs) are `.spec.md`;
+runtime paths are `.flow.md`.
 
 ---
 
 ## Layered architecture (HARD RULE)
 
-**`docs/refs/code-architecture.doc.md` and the skills in `.agents/skills/` are binding.** Invoke a
+**`docs/spec/code-architecture.spec.md` and the skills in `.agents/skills/` are binding.** Invoke a
 skill before writing any source file: `architecture` when the layer is in question, otherwise the
 layer's own — `endpoint`, `handler`, `service`, `db-service`, `util`, `constant`, `type`.
 
