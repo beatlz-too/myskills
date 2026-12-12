@@ -2,7 +2,7 @@
 name: project-init
 description: >
   Scaffolds the current (empty) directory as a new project on any runtime and stack, with the
-  author's conventions: AGENTS.md/CLAUDE.md rules, the docs/refs standard, a 150-line gate and,
+  author's conventions: AGENTS.md/CLAUDE.md rules, auto-docs (`docs/<type>/`), a 150-line gate and,
   for backends, the layered architecture with one skill per layer. The stack's own scaffolder makes
   the code; this skill adds the conventions on top. Use only when the user runs /project-init or
   explicitly asks to initialise a project this way. For bun + Deno, /deno-init is the faster path.
@@ -15,7 +15,7 @@ disable-model-invocation: true
 Stack-agnostic sibling of `deno-init`. The stack-neutral files are in `template/` next to this file;
 the stack-specific parts are written by you, following the steps below. Placeholders in the
 template: `__PROJECT__`, `__PACKAGE__`, `__DESCRIPTION__`, plus the `<!-- FILL: … -->` blocks in
-`AGENTS.md`, `CLAUDE.md` and `docs/refs/toolchain.ref.md`, which you write for the chosen stack.
+`AGENTS.md`, `CLAUDE.md` and `docs/spec/toolchain.spec.md`, which you write for the chosen stack.
 
 ## 1. Check the directory
 
@@ -53,9 +53,14 @@ cp -r "$src"/. .
 ```
 
 `cp -r` of the directory keeps the dotfiles; never copy with a `*` glob. If the layered
-architecture is **off**, delete `.agents/skills/architecture`, `docs/refs/code-architecture.doc.md`
-and its entry in `docs/refs/docs-directory.doc.json`, and the "Layered architecture" sections of
+architecture is **off**, delete `.agents/skills/architecture`, `docs/spec/code-architecture.spec.md`
+and its entry in `docs/spec/directory.json`, and the "Layered architecture" sections of
 `AGENTS.md` and `CLAUDE.md`.
+
+Then run the global **`auto-docs`** skill's scaffold (`~/.claude/skills/auto-docs`, or `auto-docs/`
+beside this skill in `myskills`). It adds the missing `docs/<type>/directory.json` indexes, keeps
+the template's `docs/spec/` ones, and appends the Project docs block to `AGENTS.md`. Skip its
+"existing code" offer.
 
 ## 5. Fill the placeholders
 

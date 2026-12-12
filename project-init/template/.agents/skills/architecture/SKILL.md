@@ -13,7 +13,7 @@ Every layer below exists so that adding a second way in — HTTP today, MCP or a
 new endpoint file and nothing else. The business rules live in the layers underneath and never
 learn who called them.
 
-The full statement of intent is `docs/refs/code-architecture.doc.md`. This skill is the
+The full statement of intent is `docs/spec/code-architecture.spec.md`. This skill is the
 **operational** half: where a file goes and what it may import. **How to write one lives in a skill
 per layer** — this skill's job is to pick which.
 
